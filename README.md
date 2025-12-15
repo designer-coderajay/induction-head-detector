@@ -114,3 +114,4 @@ induction_score = mean(attention[i, i - seq_len + 1])
 ## License
 
 MIT
+# induction-head-detector
