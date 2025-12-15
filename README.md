@@ -7,12 +7,12 @@ Mechanistic interpretability tool that detects and analyzes **induction heads** 
 Detected **12 induction heads** in GPT-2 Small:
 
 | Layer | Head | Score |
-|-------|------|-------|
-| 5 | 5 | 0.932 |
-| 6 | 9 | 0.913 |
-| 7 | 10 | 0.910 |
-| 5 | 1 | 0.908 |
-| 7 | 2 | 0.833 |
+| ----- | ---- | ----- |
+| 5     | 5    | 0.932 |
+| 6     | 9    | 0.913 |
+| 7     | 10   | 0.910 |
+| 5     | 1    | 0.908 |
+| 7     | 2    | 0.833 |
 
 ![Induction Heatmap](induction_heatmap.png)
 
@@ -38,13 +38,14 @@ Induction heads implement in-context learning by completing patterns:
 Example: "Harry Potter... Harry" → predicts "Potter"
 
 The mechanism requires two attention heads working together:
+
 1. **Previous Token Head** (Layer L): Writes "what came before me" into the residual stream
 2. **Induction Head** (Layer L+k): Finds previous occurrences of current token, copies what came after
 
 ## Installation
 
 ```bash
-git clone https://github.com/yourusername/induction-head-detector.git
+git clone https://github.com/designer-coderajay/induction-head-detector.git
 cd induction-head-detector
 
 python3 -m venv venv
@@ -61,6 +62,7 @@ python induction_detector.py
 ```
 
 Outputs:
+
 - `induction_heatmap.png` - 12×12 grid of induction scores
 - `top_induction_head_attention.png` - Attention pattern of top head
 
@@ -71,6 +73,7 @@ python deeper_analysis.py
 ```
 
 Runs:
+
 - Real text visualization ("Harry Potter... Harry")
 - Previous-token head detection
 - K-composition scoring between head pairs
@@ -98,7 +101,7 @@ For a repeated sequence `[r1, r2, ..., r50, r1, r2, ..., r50]`:
 At position `i` in the second half, measure attention to position `i - seq_len + 1` (what followed the previous occurrence of the current token).
 
 ```python
-induction_score = mean(attention[i, i - seq_len + 1]) 
+induction_score = mean(attention[i, i - seq_len + 1])
                   for i in range(seq_len, 2*seq_len)
 ```
 
@@ -114,4 +117,5 @@ induction_score = mean(attention[i, i - seq_len + 1])
 ## License
 
 MIT
+
 # induction-head-detector
